@@ -1,0 +1,316 @@
+/* css/style.css */
+
+/* 1. Definições Gerais e Cores (Adaptado para Sabor Caseiro) */
+:root {
+    --vermelho-principal: #8A251C; /* Extraído do chapéu/talheres da logo */
+    --amarelo-destaque: #F4B41A; /* Extraído do texto 'Sabor Caseiro' */
+    --marrom-escuro: #2C1E16; /* Tom escuro para compor o fundo */
+    --branco: #ffffff;
+    --off-white: #fafafa;
+    --cinza-claro: #f0f0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: 
+        linear-gradient(
+            rgba(138, 37, 28, 0.90), /* Vermelho principal com transparência */ 
+            rgba(44, 30, 22, 0.98)   /* Marrom escuro no rodapé */ 
+        ),
+        url('https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1936&auto=format&fit=crop'); /* Imagem de fundo temática de comida (opcional trocar) */ 
+    
+    background-size: cover;          
+    background-position: center;   
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--branco); 
+    overflow-x: hidden; 
+}
+
+/* 2. Cabeçalho */
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--branco); /* Fundo branco para a logo Sabor Caseiro destacar bem */
+    border-bottom: 4px solid var(--amarelo-destaque);
+}
+
+.logo {
+    max-width: 150px;
+    height: auto;
+    /* Removido o border-radius: 50% para não cortar o texto da sua logo caso ela seja quadrada/retangular */
+}
+
+/* 3. Estrutura de Passos (Modais) */
+.step {
+    display: none; /* Escondido por padrão */
+    padding: 20px;
+    padding-bottom: 100px; /* Espaço para o nav fixo */
+    min-height: 80vh;
+    animation: slideUp 0.4s ease; /* Efeito de deslizar de baixo para cima */
+}
+
+.step.active {
+    display: block; /* Apenas o passo ativo aparece */
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.step-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.step-header h2 {
+    font-size: 1.4rem;
+    color: var(--amarelo-destaque);
+    text-transform: uppercase;
+}
+
+/* 4. Grid de Opções (Tamanhos) */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Ajuste para 3 itens (P, M, G) ficarem bonitos no grid */
+.options-grid button:last-child {
+    grid-column: span 2; 
+}
+
+.option-card {
+    background: var(--branco);
+    color: var(--vermelho-principal);
+    border: 3px solid transparent;
+    border-radius: 15px; /* Bordas arredondadas */
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option-card.selected {
+    border-color: var(--amarelo-destaque); /* Feedback visual de seleção  */
+    box-shadow: 0 0 10px rgba(244, 180, 26, 0.5);
+}
+
+.option-card .size {
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.option-card .price {
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* 5. Listas de Itens (Pratos/Acompanhamentos) */
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.item-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    min-height: 48px; /* Altura ideal para toque */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.item-card.selected {
+    background: var(--amarelo-destaque);
+    border-color: var(--amarelo-destaque);
+    color: var(--marrom-escuro);
+    font-weight: 800;
+}
+
+/* 6. Formulário de Finalização */
+#form-checkout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#form-checkout input, #form-checkout select {
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    color: var(--marrom-escuro);
+}
+
+/* Grade para Rua e Número na mesma linha */
+.address-grid {
+    display: grid;
+    grid-template-columns: 70% 25%;
+    gap: 5%;
+    width: 100%;
+}
+
+#form-checkout input, #form-checkout select, #form-checkout textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilo para o campo de Observações */
+#form-checkout textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: var(--marrom-escuro);
+    min-height: 80px;
+    resize: none;
+    margin-bottom: 5px;
+}
+
+/* Lógica de exibição do campo de troco */
+.hidden-field {
+    display: none; /* Escondido */
+    animation: fadeIn 0.3s ease;
+}
+
+.hidden-field.show {
+    display: block; /* Mostra quando a classe .show é adicionada */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 7. Navegação Fixa Inferior */
+#bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--branco);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+#bottom-nav.hidden {
+    display: none;
+}
+
+.btn-primary, .btn-secondary {
+    flex: 1;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--amarelo-destaque);
+    color: var(--marrom-escuro);
+}
+
+.btn-secondary {
+    background-color: var(--cinza-claro);
+    color: var(--vermelho-principal);
+}
+
+/* Contador Dinâmico */
+.counter {
+    background: var(--amarelo-destaque);
+    color: var(--marrom-escuro);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+/* Estilo da Notificação (Toast) */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--amarelo-destaque); 
+    color: var(--marrom-escuro); 
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    z-index: 2000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: opacity 0.3s, top 0.3s;
+    text-align: center;
+    width: 80%; 
+    max-width: 350px;
+}
+
+.toast.hidden {
+    opacity: 0;
+    top: -50px;
+    pointer-events: none;
+}
+
+/* Estilo para a caixa de resumo no Passo 4 */
+.resumo-box {
+    background: var(--branco);
+    color: var(--vermelho-principal);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.resumo-box h3 {
+    border-bottom: 2px dashed var(--vermelho-principal);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    font-size: 1.1rem;
+    color: var(--amarelo-destaque);
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+}
+
+.resumo-item {
+    margin-bottom: 8px;
+    color: var(--marrom-escuro);
+    font-weight: 600;
+}
+
+.resumo-total {
+    border-top: 2px dashed var(--vermelho-principal);
+    margin-top: 15px;
+    padding-top: 10px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-align: right;
+    color: var(--vermelho-principal);
+}
